@@ -1,0 +1,497 @@
+:root {
+    --wine: #3d0814;
+    --wine-deep: #220309;
+    --champagne: #f6efe4;
+    --gold: #d6b25e;
+    --gold-soft: #f3dfb0;
+    --ink: #2b1a1d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    background: var(--wine-deep);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+/* --- Royal Curtain Intro --- */
+.curtain-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    pointer-events: auto;
+}
+
+.curtain {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(180deg, #4b0a18 0%, #26030a 100%);
+    transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+    position: relative;
+}
+
+.curtain-left {
+    border-right: 1px solid rgba(214, 178, 94, 0.4);
+}
+
+.curtain-right {
+    border-left: 1px solid rgba(214, 178, 94, 0.4);
+}
+
+.curtain-wrapper.open .curtain-left {
+    transform: translateX(-100%);
+}
+
+.curtain-wrapper.open .curtain-right {
+    transform: translateX(100%);
+}
+
+.curtain-wrapper.open {
+    pointer-events: none;
+}
+
+.curtain-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    cursor: pointer;
+    z-index: 2001;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    width: 90%;
+    max-width: 340px;
+}
+
+.curtain-wrapper.open .curtain-center {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+}
+
+.wax-seal {
+    min-width: 170px;
+    padding: 16px 26px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 30%, var(--gold-soft), var(--gold) 65%, #9d7a28 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 0 40px rgba(214, 178, 94, 0.45);
+    animation: sealPulse 2.2s ease-in-out infinite;
+}
+
+.wax-seal span {
+    font-family: 'Noto Sans Devanagari', 'Rozha One', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--wine-deep);
+    line-height: 1.35;
+    display: block;
+}
+
+.tap-label {
+    color: var(--gold-soft);
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+}
+
+/* --- Music Button --- */
+.music-fab {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: rgba(34, 3, 9, 0.85);
+    color: var(--gold-soft);
+    font-size: 1.3rem;
+    cursor: pointer;
+    z-index: 1500;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s ease;
+}
+
+.music-fab:hover {
+    transform: scale(1.1);
+}
+
+.music-fab.playing {
+    animation: slowSpin 6s linear infinite;
+}
+
+/* --- Hero Band (Full-screen, NO Boxes) --- */
+.hero-band {
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #591021 0%, var(--wine) 55%, var(--wine-deep) 100%);
+    color: var(--champagne);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+}
+
+.mantra {
+    color: var(--gold-soft);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+}
+
+.couple-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-width: 900px;
+}
+
+.role {
+    display: block;
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.couple-display h1 {
+    font-family: 'Yatra One', 'Noto Sans Devanagari', cursive;
+    font-size: clamp(3.6rem, 11vw, 5.8rem);
+    color: var(--gold-soft);
+    line-height: 1.15;
+    font-weight: 400;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.couple-display p {
+    font-size: 0.92rem;
+    color: rgba(246, 239, 228, 0.85);
+    margin-top: 8px;
+    font-weight: 300;
+}
+
+.ampersand {
+    font-family: 'Rozha One', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+    margin: 6px 0;
+}
+
+.gold-line {
+    width: 140px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 34px auto 20px;
+}
+
+.gold-line.short {
+    width: 90px;
+    margin: 0 auto 18px;
+}
+
+.hero-date {
+    color: var(--gold-soft);
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+}
+
+.scroll-cue {
+    position: absolute;
+    bottom: 24px;
+    color: var(--gold);
+    font-size: 1.4rem;
+    animation: bob 2s infinite;
+}
+
+/* --- Seamless Bands --- */
+.band {
+    padding: 85px 24px;
+    text-align: center;
+}
+
+.band-ivory {
+    background: var(--champagne);
+    color: var(--ink);
+}
+
+.band-wine {
+    background: linear-gradient(180deg, var(--wine) 0%, var(--wine-deep) 100%);
+    color: var(--champagne);
+}
+
+.eyebrow {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    color: #8c6a1f;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.eyebrow.light {
+    color: var(--gold-soft);
+}
+
+h2 {
+    font-family: 'Rozha One', 'Noto Sans Devanagari', serif;
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    color: var(--wine);
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+h2.light {
+    color: var(--gold-soft);
+}
+
+.lead {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    font-size: 1.02rem;
+    color: #543d41;
+}
+
+/* --- Minimal Open Countdown (NO Boxes) --- */
+.countdown-row {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: clamp(14px, 4vw, 32px);
+    flex-wrap: wrap;
+}
+
+.c-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.c-unit strong {
+    font-family: 'Rozha One', 'Noto Sans Devanagari', serif;
+    font-size: clamp(2.5rem, 7vw, 3.8rem);
+    color: var(--wine);
+    line-height: 1.1;
+}
+
+.c-unit span {
+    font-size: 0.82rem;
+    color: #7c5c61;
+    margin-top: 6px;
+    letter-spacing: 1px;
+}
+
+.c-sep {
+    font-family: 'Rozha One', serif;
+    font-size: 2rem;
+    color: var(--gold);
+}
+
+/* --- Open Schedule Flow --- */
+.flow-schedule {
+    max-width: 620px;
+    margin: 42px auto 0;
+}
+
+.flow-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 0;
+}
+
+.flow-time {
+    color: var(--gold);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.flow-detail h3 {
+    font-family: 'Rozha One', 'Noto Sans Devanagari', serif;
+    font-size: 1.85rem;
+    color: #fff;
+    font-weight: 400;
+}
+
+.flow-detail p {
+    font-size: 0.92rem;
+    color: rgba(246, 239, 228, 0.78);
+}
+
+.flow-divider {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+}
+
+/* --- Venue & Actions --- */
+.venue-addr {
+    font-size: 1.05rem;
+    color: #543d41;
+    margin-bottom: 36px;
+}
+
+.action-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.pill-btn {
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.pill-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(61, 8, 20, 0.16);
+}
+
+.pill-btn.outline {
+    background: transparent;
+    color: var(--wine);
+    border: 1.5px solid var(--wine);
+}
+
+.pill-btn.solid {
+    background: var(--wine);
+    color: var(--gold-soft);
+    border: 1.5px solid var(--wine);
+}
+
+/* --- Footer --- */
+.closing {
+    background: var(--wine-deep);
+    color: var(--gold-soft);
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.closing-host {
+    font-family: 'Rozha One', 'Noto Sans Devanagari', serif;
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+}
+
+.closing-sub {
+    font-size: 0.9rem;
+    color: rgba(246, 239, 228, 0.72);
+}
+
+/* --- Ambient Sparkles --- */
+.sparkle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: var(--gold-soft);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1200;
+    opacity: 0;
+    animation: twinkle linear infinite;
+}
+
+/* --- Reveal Animation --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes sealPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+@keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(8px); opacity: 1; }
+}
+
+@keyframes twinkle {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    50% { opacity: 0.7; }
+    100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+    .wax-seal {
+        min-width: 145px;
+        padding: 12px 20px;
+    }
+
+    .wax-seal span {
+        font-size: 1.15rem;
+    }
+
+    .mantra {
+        margin-bottom: 24px;
+        font-size: 0.85rem;
+    }
+
+    .band {
+        padding: 65px 18px;
+    }
+
+    .pill-btn {
+        width: 100%;
+        max-width: 290px;
+    }
+}
+
+@media (min-width: 768px) {
+    .couple-display {
+        flex-direction: row;
+        gap: 45px;
+    }
+    .flow-item {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding: 18px 20px;
+    }
+    .flow-detail {
+        text-align: right;
+    }
+    .flow-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(214, 178, 94, 0.45), transparent);
+    }
+}
