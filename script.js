@@ -1,5 +1,5 @@
-// ⚠️ ITHE TUZA WHATSAPP NUMBER TAK (91 sobat, space shivay)
-const YOUR_WHATSAPP_NUMBER = "919373010616";
+const urlParams = new URLSearchParams(window.location.search);
+const YOUR_WHATSAPP_NUMBER = (urlParams.get("to") || "").replace(/\D/g, "");
 
 const curtainWrapper = document.getElementById("curtainWrapper");
 const openBtn = document.getElementById("openBtn");
@@ -34,6 +34,10 @@ musicBtn.addEventListener("click", () => {
 
 // Direct WhatsApp Shubhechha Message
 document.getElementById("wishBtn").addEventListener("click", () => {
+    if (!YOUR_WHATSAPP_NUMBER) {
+        alert("कृपया योग्य WhatsApp नंबर असलेली लिंक वापरा.");
+        return;
+    }
     const msg = encodeURIComponent("मानसी आणि दिनेश यांना शुभविवाहाच्या खूप खूप शुभेच्छा! त्यांच्या पुढील आयुष्यासाठी मनःपूर्वक सदिच्छा. 💐✨");
     window.open(`https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
 });
